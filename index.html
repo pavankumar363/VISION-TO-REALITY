@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="VISION INTO REALITY — your personal space to capture visions, plan goals and make progress.">
+  <title>VISION INTO REALITY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Vision into Reality home">
+        <span class="brand-mark">V</span>
+        <span><strong>VISION</strong><small>INTO REALITY</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#visions" data-view="visions"><span>✧</span> Vision board</a>
+        <a class="nav-link" href="#goals" data-view="goals"><span>◎</span> Goals & milestones</a>
+        <a class="nav-link" href="#timeline" data-view="timeline"><span>↗</span> Future timeline</a>
+        <a class="nav-link" href="#coach" data-view="coach"><span>✳</span> AI vision coach</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <strong>Small steps. Big futures.</strong>
+          <p>Your next chapter begins with what you do today.</p>
+        </div>
+        <div class="profile"><div class="avatar">V</div><div><strong>My workspace</strong><small>Personal vision space</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbName">Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="exportButton" title="Export your data" aria-label="Export your data">⇩</button>
+          <button class="primary-button compact" data-open-vision>＋ New vision</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR PERSONAL VISION SPACE</div><h1>Make room for <span>what’s possible.</span></h1><p class="subtitle">Every meaningful future starts with a vision. Give yours a place to grow.</p></div>
+          <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">✦</div></div>
+        </div>
+
+        <div class="quote-card"><div class="quote-symbol">“</div><div><p id="dailyQuote">The future depends on what you do today.</p><small id="quoteAuthor">— Mahatma Gandhi</small></div><button class="subtle-button" id="newQuote" title="Show another quote">↻</button></div>
+
+        <div class="section-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Your progress at a glance</h2></div><button class="text-button" data-view-link="goals">View goals →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✧</span><span class="stat-caption">All your ambitions</span></div><strong class="stat-number" id="visionCount">0</strong><span class="stat-foot">Visions captured</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">◎</span><span class="stat-caption">What you're working toward</span></div><strong class="stat-number" id="goalCount">0</strong><span class="stat-foot">Active goals</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">Progress made</span></div><strong class="stat-number" id="completedCount">0</strong><span class="stat-foot">Goals completed</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">↗</span><span class="stat-caption">Your overall momentum</span></div><strong class="stat-number" id="progressPercent">0%</strong><span class="stat-foot">Completion rate</span></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel vision-panel"><div class="panel-heading"><div><h3>Featured visions</h3><p>Your ideas, all in one place</p></div><button class="text-button" data-view-link="visions">See all →</button></div><div id="featuredVisions" class="featured-grid"></div></section>
+          <section class="panel progress-panel"><div class="panel-heading"><div><h3>Goal progress</h3><p>Keep moving forward</p></div><span class="panel-badge">OVERVIEW</span></div><div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="ringPercent">0%</strong><small>complete</small></div></div></div><div class="progress-legend"><span><i class="dot blue-dot"></i> Completed</span><span><i class="dot pale-dot"></i> Remaining</span></div><div class="mini-summary"><span>Active goals</span><strong id="activeGoals">0</strong></div></section>
+        </div>
+        <section class="panel activity-panel"><div class="panel-heading"><div><h3>Recent goals</h3><p>Small actions create lasting change</p></div><button class="text-button" data-view-link="goals">Manage goals →</button></div><div id="recentGoals" class="recent-list"></div></section>
+      </section>
+
+      <section class="view" id="visionsView">
+        <div class="page-heading"><div><div class="eyebrow">DREAM WITHOUT LIMITS</div><h1>Your vision board</h1><p class="subtitle">Capture the future you want to create. Add notes and inspiration as you go.</p></div><button class="primary-button" data-open-vision>＋ Add a vision</button></div>
+        <div class="toolbar"><div class="search-box">⌕ <input id="visionSearch" type="search" placeholder="Search your visions..." aria-label="Search visions"></div><select id="visionFilter" aria-label="Filter visions"><option value="all">All categories</option><option>Personal</option><option>Career</option><option>Education</option><option>Business</option><option>Health</option><option>Travel</option><option>Other</option></select></div>
+        <div id="visionsGrid" class="visions-grid"></div>
+      </section>
+
+      <section class="view" id="goalsView">
+        <div class="page-heading"><div><div class="eyebrow">TURN INTENTION INTO ACTION</div><h1>Goals & milestones</h1><p class="subtitle">Make your visions actionable, one milestone at a time.</p></div><button class="primary-button" data-open-goal>＋ Add a goal</button></div>
+        <div class="goal-summary" id="goalSummary"></div>
+        <div class="panel goals-panel"><div class="panel-heading"><div><h3>Your goals</h3><p>Update progress as you make things happen.</p></div><select id="goalFilter" aria-label="Filter goals"><option value="all">All goals</option><option value="active">In progress</option><option value="completed">Completed</option></select></div><div id="goalsList"></div></div>
+      </section>
+
+      <section class="view" id="timelineView">
+        <div class="page-heading"><div><div class="eyebrow">YOUR FUTURE, IN MOTION</div><h1>Future timeline</h1><p class="subtitle">Give your ambitions a date and see the journey ahead.</p></div><button class="primary-button" data-open-goal>＋ Plan a milestone</button></div>
+        <div class="panel timeline-panel"><div class="panel-heading"><div><h3>Milestones ahead</h3><p>Goals arranged by their target dates</p></div></div><div id="timelineList" class="timeline-list"></div></div>
+      </section>
+
+      <section class="view" id="coachView">
+        <div class="page-heading"><div><div class="eyebrow">THINK CLEARER. MOVE FORWARD.</div><h1>Your vision coach</h1><p class="subtitle">Use these guided prompts to turn a big idea into a practical next step.</p></div></div>
+        <div class="coach-layout"><div class="coach-intro"><div class="coach-spark">✳</div><h2>A clearer path starts with a better question.</h2><p>This starter coach runs locally using guided planning prompts. Connect an AI service later for personalised conversations.</p><div class="coach-prompt-list"><button class="prompt-chip">Help me clarify a vision</button><button class="prompt-chip">Break a goal into milestones</button><button class="prompt-chip">Plan my next 7 days</button><button class="prompt-chip">Help me overcome a blocker</button></div></div><div class="panel coach-chat"><div class="chat-head"><div class="coach-avatar">✳</div><div><strong>Vision Coach</strong><small><span class="online-dot"></span> Guided planning mode</small></div></div><div class="chat-messages" id="chatMessages"><div class="message coach-message">Hello! What would you like to make real? Choose a prompt or tell me about a vision, and we'll shape a practical next step.</div></div><form id="coachForm" class="chat-input"><input id="coachInput" placeholder="Describe a vision or challenge..." autocomplete="off" required><button class="primary-button" aria-label="Send message">↑</button></form></div></div>
+      </section>
+
+      <footer class="footer"><span>VISION INTO REALITY</span><span>Build a future you believe in.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="visionDialog" class="modal">
+    <form id="visionForm" method="dialog">
+      <div class="modal-heading"><div><div class="eyebrow">SAVE AN AMBITION</div><h2 id="visionDialogTitle">Add a new vision</h2></div><button type="button" class="close-button" data-close-dialog>×</button></div>
+      <input type="hidden" id="visionId">
+      <label>Vision title<input id="visionTitle" maxlength="90" placeholder="e.g. Build my own learning platform" required></label>
+      <label>Category<select id="visionCategory"><option>Personal</option><option>Career</option><option>Education</option><option>Business</option><option>Health</option><option>Travel</option><option>Other</option></select></label>
+      <label>Describe the future you imagine<textarea id="visionDescription" rows="4" placeholder="What does this vision look like? Why does it matter?"></textarea></label>
+      <label>Inspiration image or video <input id="visionMedia" type="file" accept="image/*,video/*"></label>
+      <small class="field-hint">Media is stored in this browser on this device in this starter version. Keep files reasonably small.</small>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button class="primary-button">Save vision</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="goalDialog" class="modal">
+    <form id="goalForm" method="dialog">
+      <div class="modal-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2 id="goalDialogTitle">Add a new goal</h2></div><button type="button" class="close-button" data-close-dialog>×</button></div>
+      <input type="hidden" id="goalId">
+      <label>Goal title<input id="goalTitle" maxlength="100" placeholder="What do you want to achieve?" required></label>
+      <label>Connect to a vision<select id="goalVision"><option value="">No linked vision</option></select></label>
+      <label>Target date<input id="goalDate" type="date"></label>
+      <label>Milestones<textarea id="goalMilestones" rows="3" placeholder="One milestone per line"></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button class="primary-button">Save goal</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
