@@ -28,11 +28,11 @@
     clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2600);
   }
   function showView(name) {
-    const valid = ['dashboard','visions','goals','timeline','coach'].includes(name) ? name : 'dashboard';
+    const valid = ['dashboard','visions','goals','timeline','coach','execution'].includes(name) ? name : 'dashboard';
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     $(valid + 'View').classList.add('active');
     document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.view === valid));
-    $('breadcrumbName').textContent = ({dashboard:'Overview',visions:'Vision board',goals:'Goals & milestones',timeline:'Future timeline',coach:'AI vision coach'})[valid];
+    $('breadcrumbName').textContent = ({dashboard:'Overview',visions:'Vision board',goals:'Goals & milestones',timeline:'Future timeline',coach:'AI vision coach',execution:'Execution studio'})[valid];
     $('sidebar').classList.remove('open');
     if (location.hash !== '#' + valid) history.replaceState(null, '', '#' + valid);
     window.scrollTo({top:0,behavior:'smooth'});
@@ -169,4 +169,84 @@
   $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   $('dailyQuote').textContent=quotes[quoteIndex][0];$('quoteAuthor').textContent=quotes[quoteIndex][1];
   renderAll();showView(location.hash.slice(1)||'dashboard');
+
+  // Execution Studio: calls the authenticated Supabase Edge Function. Secrets never live here.
+  const agentConfig = window.VISION_CONFIG || {};
+  const agentForm = $('executionForm');
+  if (agentForm) {
+    const configured = Boolean(agentConfig.supabaseUrl && agentConfig.supabaseAnonKey);
+    const setup = $('agentSetup');
+    if (configured) {
+      setup.innerHTML = '<span class="setup-icon">✓</span><div><strong>Supabase project configured</strong><p>Sign-in is still required. Add the authentication UI before enabling requests.</p></div>';
+    }
+    agentForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const prompt = $('executionPrompt').value.trim();
+      const mode = $('executionMode').value;
+      if (!configured) {
+        toast('Backend is not configured yet. Follow BACKEND_SETUP.md.');
+        return;
+      }
+      const accessToken = window.visionAuth?.accessToken?.();
+      if (!accessToken) {
+        toast('Please sign in before running the private vision agent.');
+        return;
+      }
+      const button = $('runAgentButton');
+      button.disabled = true;
+      button.textContent = 'Working…';
+      $('agentStatus').textContent = 'Agent is researching and preparing your result';
+      $('agentStatusPill').textContent = 'RUNNING';
+      $('agentResult').innerHTML = '<div class="agent-loading"><span></span><span></span><span></span><p>Researching your request…</p></div>';
+      try {
+        const response = await fetch(agentConfig.supabaseUrl.replace(/\/$/, '') + '/functions/v1/vision-agent', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': agentConfig.supabaseAnonKey,
+            'Authorization': 'Bearer ' + accessToken
+          },
+          body: JSON.stringify({ mode, prompt })
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'The agent request failed.');
+        const result = document.createElement('div');
+        result.className = 'agent-answer';
+        const answer = document.createElement('div');
+        answer.className = 'agent-answer-text';
+        answer.textContent = payload.answer || 'The agent returned no text.';
+        result.appendChild(answer);
+        if (Array.isArray(payload.citations) && payload.citations.length) {
+          const sources = document.createElement('div');
+          sources.className = 'agent-sources';
+          const heading = document.createElement('strong');
+          heading.textContent = 'Research sources';
+          sources.appendChild(heading);
+          payload.citations.forEach((citation) => {
+            try {
+              const url = new URL(citation.url);
+              if (!['http:', 'https:'].includes(url.protocol)) return;
+              const link = document.createElement('a');
+              link.href = url.href;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = citation.title || url.hostname;
+              sources.appendChild(link);
+            } catch { /* Ignore invalid citation URLs. */ }
+          });
+          result.appendChild(sources);
+        }
+        $('agentResult').replaceChildren(result);
+        $('agentStatus').textContent = 'Completed · ' + new Date().toLocaleTimeString();
+        $('agentStatusPill').textContent = 'COMPLETE';
+      } catch (error) {
+        $('agentResult').textContent = error.message;
+        $('agentStatus').textContent = 'Could not complete this request';
+        $('agentStatusPill').textContent = 'ERROR';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Run vision agent ↗';
+      }
+    });
+  }
 })();
