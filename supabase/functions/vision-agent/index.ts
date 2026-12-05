@@ -90,9 +90,12 @@ Deno.serve(async (req: Request) => {
       const citations = extractCitations(aiData);
       if (!answer) return json({ error: "The AI agent returned an empty response" }, 502);
 
+      const userId = ctx.userClaims?.sub;
+      if (!userId) return json({ error: "Authentication required" }, 401);
+
       const { data: savedRun, error: saveError } = await ctx.supabase
         .from("agent_runs")
-        .insert({ user_id: ctx.userClaims.sub, mode, prompt, answer, citations })
+        .insert({ user_id: userId, mode, prompt, answer, citations })
         .select("id, created_at")
         .single();
       if (saveError) {
@@ -105,5 +108,5 @@ Deno.serve(async (req: Request) => {
       console.error("vision-agent request failed", error);
       return json({ error: "Invalid request or unexpected agent error" }, 400);
     }
-  })(req, {} as any);
+  })(req);
 });
