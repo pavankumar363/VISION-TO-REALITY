@@ -1,0 +1,2 @@
+[functions.vision-agent]
+verify_jwt = true
