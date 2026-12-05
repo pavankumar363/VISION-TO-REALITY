@@ -150,6 +150,20 @@
   $('goalFilter').addEventListener('change',renderGoals);
   $('newQuote').addEventListener('click',()=>{quoteIndex=(quoteIndex+1)%quotes.length;$('dailyQuote').textContent=quotes[quoteIndex][0];$('quoteAuthor').textContent=quotes[quoteIndex][1];});
   $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  $('importButton').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async event=>{
+    const file=event.target.files?.[0]; if(!file) return;
+    try {
+      const backup=JSON.parse(await file.text());
+      if(!backup || !Array.isArray(backup.visions) || !Array.isArray(backup.goals)) throw new Error('This file is not a valid Vision Into Reality backup.');
+      const validVisions=backup.visions.every(v=>v && typeof v.id==='string' && typeof v.title==='string');
+      const validGoals=backup.goals.every(g=>g && typeof g.id==='string' && typeof g.title==='string');
+      if(!validVisions || !validGoals) throw new Error('The backup structure is invalid.');
+      if(!confirm('Import '+backup.visions.length+' visions and '+backup.goals.length+' goals? This replaces the data currently stored in this browser.')) return;
+      state={visions:backup.visions,goals:backup.goals}; saveState(); renderAll(); toast('Backup imported successfully');
+    } catch(error) { toast(error.message || 'Could not import this backup.'); }
+    finally { event.target.value=''; }
+  });
   $('exportButton').addEventListener('click',()=>{
     const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='vision-into-reality-backup.json';a.click();URL.revokeObjectURL(url);toast('Your backup has been downloaded');
