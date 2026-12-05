@@ -22,6 +22,7 @@
         <a class="nav-link" href="#goals" data-view="goals"><span>◎</span> Goals & milestones</a>
         <a class="nav-link" href="#timeline" data-view="timeline"><span>↗</span> Future timeline</a>
         <a class="nav-link" href="#coach" data-view="coach"><span>✳</span> AI vision coach</a>
+        <a class="nav-link" href="#execution" data-view="execution"><span>⌁</span> Execution studio</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note">
@@ -89,6 +90,35 @@
         <div class="coach-layout"><div class="coach-intro"><div class="coach-spark">✳</div><h2>A clearer path starts with a better question.</h2><p>This starter coach runs locally using guided planning prompts. Connect an AI service later for personalised conversations.</p><div class="coach-prompt-list"><button class="prompt-chip">Help me clarify a vision</button><button class="prompt-chip">Break a goal into milestones</button><button class="prompt-chip">Plan my next 7 days</button><button class="prompt-chip">Help me overcome a blocker</button></div></div><div class="panel coach-chat"><div class="chat-head"><div class="coach-avatar">✳</div><div><strong>Vision Coach</strong><small><span class="online-dot"></span> Guided planning mode</small></div></div><div class="chat-messages" id="chatMessages"><div class="message coach-message">Hello! What would you like to make real? Choose a prompt or tell me about a vision, and we'll shape a practical next step.</div></div><form id="coachForm" class="chat-input"><input id="coachInput" placeholder="Describe a vision or challenge..." autocomplete="off" required><button class="primary-button" aria-label="Send message">↑</button></form></div></div>
       </section>
 
+      <section class="view" id="executionView">
+        <div class="page-heading"><div><div class="eyebrow">IDEA → RESEARCH → ACTION</div><h1>Execution studio</h1><p class="subtitle">Describe what you want to make real. The agent can research the web, generate ideas and build an actionable plan.</p></div><span class="panel-badge">AI AGENT WORKSPACE</span></div>
+        <div class="execution-layout">
+          <section class="panel execution-form-panel">
+            <div class="panel-heading"><div><h3>What do you want to achieve?</h3><p>Be specific about the result you want.</p></div></div>
+            <form id="executionForm" class="execution-form">
+              <label>Choose an agent task<select id="executionMode"><option value="research">Research websites and resources</option><option value="ideas">Generate and improve ideas</option><option value="plan">Create an execution roadmap</option><option value="compare">Compare tools, services or approaches</option><option value="coach">Get strategic guidance</option></select></label>
+              <label>Your vision or request<textarea id="executionPrompt" rows="6" minlength="12" maxlength="5000" placeholder="Example: I want to build an online AI learning platform for students. Find similar websites, useful tools, estimated costs and a step-by-step launch plan." required></textarea></label>
+              <div class="execution-form-foot"><span>Web research includes source links when available.</span><button class="primary-button" id="runAgentButton">Run vision agent ↗</button></div>
+            </form>
+            <div class="agent-setup" id="agentSetup"><span class="setup-icon">ⓘ</span><div><strong>Backend connection required</strong><p>Configure Supabase and sign in before running the private AI agent. Your OpenAI key stays on the server.</p></div></div>
+          </section>
+          <section class="panel execution-result-panel">
+            <div class="panel-heading"><div><h3>Agent workspace</h3><p id="agentStatus">Waiting for your first request</p></div><span class="agent-status-pill" id="agentStatusPill">READY</span></div>
+            <div id="agentResult" class="agent-result"><div class="agent-empty"><div class="agent-empty-icon">✧</div><strong>Your next breakthrough starts here.</strong><p>Run research, generate ideas or create a practical roadmap. Results and source links will appear in this space.</p></div></div>
+          </section>
+        </div>
+        <section class="panel integrations-panel"><div class="panel-heading"><div><h3>Connected services</h3><p>Connect accounts to let the platform work across your tools.</p></div><span class="panel-badge">OAUTH SETUP NEXT</span></div>
+          <div class="integration-grid">
+            <article class="integration-card"><div class="integration-logo">GH</div><div><strong>GitHub</strong><small>Repositories, issues and code</small></div><span class="connection-state">Not connected</span></article>
+            <article class="integration-card"><div class="integration-logo canva-logo">C</div><div><strong>Canva</strong><small>Designs and presentations</small></div><span class="connection-state">Not connected</span></article>
+            <article class="integration-card"><div class="integration-logo drive-logo">D</div><div><strong>Google Drive</strong><small>Documents and project files</small></div><span class="connection-state">Not connected</span></article>
+            <article class="integration-card"><div class="integration-logo calendar-logo">▦</div><div><strong>Google Calendar</strong><small>Milestones and schedules</small></div><span class="connection-state">Not connected</span></article>
+          </div>
+          <p class="integration-note">These are integration slots, not active connections yet. OAuth credentials and provider permissions must be configured before external actions can run.</p>
+        </section>
+        <section class="execution-policy"><span>✓</span><div><strong>Safe-by-default execution policy</strong><p>Research, idea generation, comparisons and planning can run automatically. Publishing, sending messages, purchases, deleting data and account changes must wait for your approval. External website content is treated as untrusted data.</p></div></section>
+      </section>
+
       <footer class="footer"><span>VISION INTO REALITY</span><span>Build a future you believe in.</span></footer>
     </main>
   </div>
@@ -118,6 +148,7 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
